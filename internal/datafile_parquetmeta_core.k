@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_parquetmeta_core;
 
 import std;
 

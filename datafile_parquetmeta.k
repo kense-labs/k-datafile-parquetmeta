@@ -1,7 +1,7 @@
 namespace datafile_parquetmeta;
 
 import std;
-import .internal.core;
+import .internal.datafile_parquetmeta_core;
 
 struct ParquetMeta {
     ok:           bool = false,
@@ -22,13 +22,13 @@ fn inspect_columns(buf: const u8[:], declared_cols: i64) -> ParquetMeta {
     if buf.len < 12 {
         return ParquetMeta { ok: false, rc: 1, .. };
     }
-    if !core::is_par1(buf, 0) {
+    if !datafile_parquetmeta_core::is_par1(buf, 0) {
         return ParquetMeta { ok: false, rc: 2, .. };
     }
-    if !core::is_par1(buf, buf.len - 4) {
+    if !datafile_parquetmeta_core::is_par1(buf, buf.len - 4) {
         return ParquetMeta { ok: false, rc: 2, .. };
     }
-    let flen = core::le_u32(buf, buf.len - 8);
+    let flen = datafile_parquetmeta_core::le_u32(buf, buf.len - 8);
     if flen <= 0 || flen > buf.len - 12 || declared_cols <= 0 {
         return ParquetMeta { ok: false, rc: 3, .. };
     }
