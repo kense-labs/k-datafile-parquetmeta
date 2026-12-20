@@ -1,6 +1,6 @@
 # k-datafile-parquetmeta
 
-K1929 · 列存元数据检查 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1929 · 列存元数据检查 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Apache Parquet 列存文件头尾 "PAR1" 魔数与页脚长度校验器，验证首尾魔数配对、合法页脚字节宽与列数。
 
@@ -11,7 +11,7 @@ Apache Parquet 列存文件头尾 "PAR1" 魔数与页脚长度校验器，验证
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import datafile_parquetmeta;`：
 
 ```sh
-k add kense-labs/k-datafile-parquetmeta --version "^0.1.0"
+k add kense-labs/k-datafile-parquetmeta --version "^0.1.1"
 k lock
 k audit
 ```

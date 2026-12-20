@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `183fb66c5050f48a2b3e1e43362f6335b841b249`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d24af4c930c05b5b8563cf647b7627e12806e608`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Apache Parquet 列存文件头尾 "PAR1" 魔数与页脚长度校验器，验证首尾魔数配对、合法页脚字节宽与列数。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为首尾魔数、页脚长度溢出与列数共 16 组 Parquet 元数据验证。
-- 契约文件 SHA-256 为 `e48a52beec15eadfb75f2aafe6b22f954a04ca0a6eb01fee186a18a19c1c4f36`。
+- 契约文件 SHA-256 为 `764d767d537647486b3ca9d9e6ca28f1594cd633ed96deca8633509723b832c6`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::is_par1(buf, buf.len - 4) {` 改为 `    if false {` 后，第 11 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !datafile_parquetmeta_core::is_par1(buf, buf.len - 4) {` 改为 `    if false {` 后，第 11 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
