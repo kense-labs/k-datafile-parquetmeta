@@ -1,0 +1,8 @@
+{
+  "scope": "Apache Parquet 列存文件头尾 \"PAR1\" 魔数与页脚长度校验器，验证首尾魔数配对、合法页脚字节宽与列数。",
+  "domain": "首尾魔数、页脚长度溢出与列数共 16 组 Parquet 元数据验证。",
+  "mutant": [
+    "    if !core::is_par1(buf, buf.len - 4) {",
+    "    if false {"
+  ]
+}
